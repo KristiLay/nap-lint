@@ -29,7 +29,7 @@ Problems show up as annotations on the pull request.
 
 ```yaml
 - run: npm run build
-- uses: KristiLay/nap-lint@v0.1.0
+- uses: KristiLay/nap-lint@main
   with:
     path: dist
 ```
