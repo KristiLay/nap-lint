@@ -1,0 +1,17 @@
+{
+  "name": "nap-lint",
+  "version": "0.1.0",
+  "description": "Check that a business website shows one name, address and phone everywhere. CLI and GitHub Action.",
+  "type": "module",
+  "bin": { "nap-lint": "bin/nap-lint.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["local-seo", "nap", "seo", "linter", "json-ld", "schema-org", "localbusiness", "structured-data", "github-action", "static-site"],
+  "author": "Arsenii Druzhenkov",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/KristiLay/nap-lint.git" },
+  "bugs": "https://github.com/KristiLay/nap-lint/issues",
+  "homepage": "https://github.com/KristiLay/nap-lint#readme"
+}

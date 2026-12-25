@@ -1,0 +1,42 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        node: [20, 22, 24]
+        include:
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 24 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: A consistent page passes
+        uses: ./
+        with:
+          path: examples/moved-business/site/index.html
+          config: examples/moved-business/nap-lint.json
+      - name: The page with leftovers fails
+        id: leftovers
+        continue-on-error: true
+        uses: ./
+        with:
+          path: examples/moved-business/site/contact.html
+          config: examples/moved-business/nap-lint.json
+      - if: steps.leftovers.outcome != 'failure'
+        run: exit 1

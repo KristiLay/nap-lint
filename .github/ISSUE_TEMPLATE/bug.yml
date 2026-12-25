@@ -1,0 +1,27 @@
+name: Bug or false alarm
+description: nap-lint reported something wrong, or missed something
+body:
+  - type: textarea
+    id: html
+    attributes:
+      label: The HTML it got wrong
+      description: One or two lines are enough. Replace private details.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What nap-lint printed, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Your nap-lint.json, if you have one
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"

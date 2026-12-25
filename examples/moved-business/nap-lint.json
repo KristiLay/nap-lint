@@ -1,0 +1,13 @@
+{
+  "name": "Lakeview Cleaning Co",
+  "telephone": "+1-330-555-0100",
+  "address": {
+    "streetAddress": "120 N Main St, Suite 4",
+    "addressLocality": "Medina",
+    "addressRegion": "OH",
+    "postalCode": "44256"
+  },
+  "former": {
+    "address": "9 Oak Ct, Apt 2"
+  }
+}

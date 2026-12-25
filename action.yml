@@ -1,0 +1,19 @@
+name: nap-lint
+description: Check that a business website shows one name, address and phone everywhere
+author: Arsenii Druzhenkov
+branding:
+  icon: map-pin
+  color: blue
+inputs:
+  path:
+    description: Folder with the built HTML, one HTML file, or the address of a live site
+    default: .
+  config:
+    description: Config file. nap-lint.json is used when it exists
+  max-warnings:
+    description: Fail when there are more warnings than this
+  max-pages:
+    description: Page limit when checking a live site
+runs:
+  using: node24
+  main: src/action.js
