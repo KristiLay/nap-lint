@@ -63,9 +63,10 @@ test('ignore and --max-warnings', async () => {
 });
 
 test('the action reads its inputs', async () => {
-  const result = await node('src/action.js', [], { INPUT_PATH: 'bad', 'INPUT_MAX-WARNINGS': '3' });
+  const result = await node('src/action.js', [], { INPUT_PATH: 'bad', 'INPUT_MAX-WARNINGS': '3', GITHUB_STEP_SUMMARY: join(dir, 'summary.md') });
   assert.equal(result.code, 1);
   assert.match(result.stdout, /::error file=bad/);
+  assert.match(await readFile(join(dir, 'summary.md'), 'utf8'), /2 pages checked: 2 errors[^]*\| bad\/index\.html:2 \| ❌/);
 });
 
 test('globs', () => {

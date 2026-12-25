@@ -44,3 +44,18 @@ export function toGithub(result) {
 export function toJson(result) {
   return JSON.stringify(result, null, 2);
 }
+
+const cell = (s) => String(s).replace(/[\\`*_[\]<>|]/g, '\\$&').replace(/\s+/g, ' ');
+
+/** A table for the job summary page of GitHub Actions. */
+export function toMarkdown(result, { limit = 100 } = {}) {
+  const out = ['### nap-lint', '', cell(summary(result)), '', cell(describeBusiness(result))];
+  if (result.findings.length) {
+    out.push('', '| Where | Problem | Rule |', '| --- | --- | --- |');
+    for (const f of result.findings.slice(0, limit)) {
+      out.push(`| ${cell(`${f.file}:${f.line}`)} | ${f.level === 'error' ? '❌' : '⚠️'} ${cell(f.message)} | ${cell(f.rule)} |`);
+    }
+    if (result.findings.length > limit) out.push('', `And ${result.findings.length - limit} more, see the log.`);
+  }
+  return `${out.join('\n')}\n`;
+}

@@ -27,7 +27,7 @@ function count(value, name) {
 }
 
 /** Runs the command line. Returns the exit code instead of exiting. */
-export async function run(argv, { stdout = process.stdout, stderr = process.stderr } = {}) {
+export async function run(argv, { stdout = process.stdout, stderr = process.stderr, onResult } = {}) {
   const say = (text) => stdout.write(`${text}\n`);
   const fail = (text) => { stderr.write(`nap-lint: ${text}\n`); return 2; };
   try {
@@ -79,6 +79,7 @@ export async function run(argv, { stdout = process.stdout, stderr = process.stde
     }
 
     const result = lint(pages, config);
+    await onResult?.(result);
     say(print(result, { color: Boolean(stdout.isTTY) && !process.env.NO_COLOR }));
     return result.errors > 0 || (maxWarnings !== undefined && result.warnings > maxWarnings) ? 1 : 0;
   } catch (error) {

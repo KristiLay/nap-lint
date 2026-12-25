@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { lint, inferConfig, parseConfig } from '../src/index.js';
+import { lint, inferConfig, parseConfig, toMarkdown } from '../src/index.js';
 import { BUSINESS, check, rules, schema } from './helpers.js';
 
 const GOOD = `<title>Lakeview</title>${schema()}
@@ -42,6 +42,12 @@ test('address: wrong unit, ZIP, city and street type', () => {
     assert.deepEqual(findings.map((f) => f.rule), ['address-mismatch'], text);
     assert.match(findings[0].message, message);
   }
+});
+
+test('address: Canadian postal codes', () => {
+  const config = { address: { streetAddress: '88 King St W, Unit 5', addressLocality: 'Toronto', addressRegion: 'ON', postalCode: 'M5H 1A1' } };
+  assert.deepEqual(rules(check('<p>88 King Street West, #5, Toronto, ON m5h1a1</p>', config)), []);
+  assert.match(check('<p>88 King St W, Unit 5, Toronto, ON M5H 1A7</p>', config).findings[0].message, /postal code is M5H 1A7/);
 });
 
 test('address: a missing unit is only a warning', () => {
@@ -116,4 +122,11 @@ test('config mistakes are explained', () => {
   assert.throws(() => parseConfig({ rules: { 'tel-format': 'loud' } }), /must be "off"/);
   assert.throws(() => parseConfig({ name: 'x', address: {} }), /streetAddress/);
   assert.throws(() => parseConfig([]), /JSON object/);
+});
+
+test('the summary table cannot be broken by page content', () => {
+  const result = check(schema({ name: 'A | B <img src=x> [x](y)' }));
+  const row = toMarkdown(result).split('\n').find((l) => l.includes('A \\|'));
+  assert.ok(row && !/(?<!\\)<img/.test(row) && !/(?<!\\)\[x/.test(row));
+  assert.equal(row.match(/(?<!\\)\|/g).length, 4);
 });

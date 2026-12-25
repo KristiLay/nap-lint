@@ -25,7 +25,7 @@ Different spellings of the same thing are fine: `120 N Main St, Suite 4` equals 
 
 ## Use it in GitHub Actions
 
-Problems show up as annotations on the pull request.
+Problems show up as annotations on the pull request and as a table on the run's summary page.
 
 ```yaml
 - run: npm run build
@@ -35,6 +35,8 @@ Problems show up as annotations on the pull request.
 ```
 
 Inputs: `path`, `config`, `max-warnings`, `max-pages`.
+
+The folder is `dist` for Astro and Vite, `out` for a Next.js static export, `public` for Hugo and `_site` for Jekyll and Eleventy. [More recipes](docs/recipes.md): Netlify, a weekly check of the live site, adding it to an old site with many problems.
 
 ## Config
 
@@ -77,7 +79,7 @@ To skip one part of a page, put `<!-- nap-lint-ignore-start -->` and `<!-- nap-l
 | `phone-mismatch` | error | a phone number that is not the business's |
 | `tel-text-mismatch` | error | a link that shows one number and dials another |
 | `tel-format` | warn | a `tel:` link without a country code or with characters a phone cannot dial |
-| `address-mismatch` | error | the right street with the wrong unit, ZIP code, city or street type |
+| `address-mismatch` | error | the right street with the wrong unit, ZIP or postal code, city or street type |
 | `address-incomplete` | warn | the right street without its unit |
 | `former-value` | error | an old name, phone or address |
 | `schema-json` | error | JSON-LD that does not parse |
@@ -92,7 +94,7 @@ It looks at the page text, titles, meta descriptions, `alt` and `aria-label`, `t
 ## Limits
 
 - It reads HTML and does not run JavaScript, so text that a script adds later is not checked.
-- Address and phone-in-text checks are built for the United States and Canada. Numbers from other countries are found when they start with `+`. ZIP code checks are US only.
+- Address and phone-in-text checks are built for the United States and Canada. Numbers from other countries are found when they start with `+`. Postal code checks know US ZIP codes and Canadian postal codes.
 - A completely different street is not reported unless you list it under `former`.
 - It does not check your Google Business Profile or directories, only your site.
 
